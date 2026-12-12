@@ -1,47 +1,66 @@
-# Emotion-Classification-and-Sentiment-Analysis
-Text Based Emotion Classification and Sentiment Analysis
+Emotion-Classification-and-Sentiment-Analysis
 
-A machine-learning and NLP project that analyzes text to identify an emotion and its sentiment.
+Text-Based Emotion Classification and Sentiment Analysis
 
-Project overview
-This project combines supervised emotion classification with lexicon-based sentiment analysis. A user enters a sentence, and the application returns:
-Predicted emotion using an XGBoost classifier.
-VADER sentiment: Positive, Negative, or Neutral.
-Opinion Lexicon sentiment: Positive, Negative, or Neutral.
+A machine-learning and Natural Language Processing (NLP) project that analyzes text to identify emotions and sentiment.
 
-The project was developed and run in Google Colab, with project files stored in Google Drive. A Gradio interface provides an interactive way to test the predictions.
-Technologies used
-Python
-Google Colab and Google Drive
-Pandas and NumPy
-Scikit-learn
-XGBoost
-NLTK (VADER and Opinion Lexicon)
-Matplotlib and Seaborn
-Pickle for saving trained model objects
+---
+ Project Overview
 
-Machine-learning models and NLP methods
-Component               Method                  Purpose
-Emotion classification  XGBoost +               Predicts an emotion CountVectorizer         label from text
-Additional model        Random Forest + TF-IDF  Provides a second model experiment                                      for comparison
-Sentiment analysis      VADER                   Assigns Positive, Negative, or Neutral sentiment
-Sentiment analysis      Opinion Lexicon         Compares positive and negative word counts
-The emotion labels depend on the labels present in the training dataset. The dataset used in this project is the Combined Emotion Dataset downloaded from Kaggle. Please include the dataset source link and any required attribution here before publishing the repository.
-Project workflow
-Load the emotion dataset.
-Inspect the data and explore the emotion-label distribution.
-Clean and preprocess the text.
-Split the data into training and testing sets.
-Convert text into numerical features using CountVectorizer and TF-IDF.
-Train and evaluate XGBoost and Random Forest.
-Run VADER and Opinion Lexicon sentiment analysis.
-Combine the predictions in one function.
-Save model and vectorizer objects as .pkl files.
-Repository structure
-A suggested structure for GitHub:
-Text-Based-Emotion-Classification/
+This project combines supervised emotion classification with lexicon-based sentiment analysis.
+
+A user enters a sentence, and the application returns:
+
+- Predicted Emotion: Using an XGBoost classifier.
+- VADER Sentiment: Positive, Negative, or Neutral.
+- Opinion Lexicon Sentiment: Positive, Negative, or Neutral.
+
+The project was developed and executed using Google Colab, with project files stored in Google Drive. A Gradio interface provides an interactive way to test predictions.
+
+ Technologies Used
+
+- Python
+- Google Colab and Google Drive
+- Pandas and NumPy
+- Scikit-learn
+- XGBoost
+- NLTK (VADER and Opinion Lexicon)
+- Matplotlib and Seaborn
+- Gradio
+- Pickle
+
+Machine Learning Models and NLP Methods
+
+Component| Method| Purpose
+Emotion Classification| XGBoost + CountVectorizer| Predicts an emotion label from text
+Additional Model| Random Forest + TF-IDF| Provides a second model for comparison
+Sentiment Analysis| VADER| Assigns Positive, Negative, or Neutral sentiment
+Sentiment Analysis| Opinion Lexicon| Compares positive and negative word counts
+
+The emotion labels depend on the labels present in the training dataset.
+
+Dataset: Combined Emotion Dataset downloaded from Kaggle. Please add the original dataset source link and required attribution before publishing.
+
+Project Workflow
+
+1. Load the emotion dataset.
+2. Inspect the data and explore the emotion-label distribution.
+3. Clean and preprocess the text.
+4. Split the data into training and testing sets.
+5. Convert text into numerical features using CountVectorizer and TF-IDF.
+6. Train and evaluate XGBoost and Random Forest models.
+7. Perform VADER and Opinion Lexicon sentiment analysis.
+8. Combine the predictions into one function.
+9. Save trained models and vectorizers as ".pkl" files.
+10. Create an interactive Gradio interface.
+
+Repository Structure
+
+Emotion-Classification-and-Sentiment-Analysis/
+│
 ├── dataset/
-│   └── README.md                 # Dataset download and attribution instructions
+│   └── README.md
+│
 ├── models/
 │   ├── xgboost_model.pkl
 │   ├── count_vectorizer.pkl
@@ -49,48 +68,83 @@ Text-Based-Emotion-Classification/
 │   ├── random_forest_model.pkl
 │   ├── tfidf_vectorizer.pkl
 │   └── emotion_sentiment_system.pkl
+│
 ├── notebooks/
 │   └── emotion_classification.ipynb
+│
 ├── results/
-│   └── model_comparison.png      # Optional: add your generated result image
-├── app.py                        # Optional: standalone Gradio app, if created
+│   └── model_comparison.png
+│
+├── app.py
+│
 ├── requirements.txt
+│
 └── README.md
-Model comparison
-In the test run recorded during development:
-Model                         Accuracy
-XGBoost + CountVectorizer       89.61% Random Forest + TF-IDF          45.68%
 
-Run the project in Google Colab
-Upload the notebook to Google Colab.
-Put the downloaded dataset in the project's dataset/ folder in Google Drive.
-Mount Google Drive in Colab:
+Note: Include only files that you have actually created. The dataset folder can contain download and attribution instructions instead of the dataset itself.
+
+Model Comparison
+
+The following accuracy values were observed during the development run:
+
+Model| Accuracy
+XGBoost + CountVectorizer| 89.61%
+Random Forest + TF-IDF| 45.68%
+
+These results are based on one particular training and testing split and are not guaranteed for every run.
+
+Run the Project in Google Colab
+
+Step 1: Upload the Notebook
+
+Upload your project notebook to Google Colab.
+
+Step 2: Store the Dataset
+
+Place the downloaded dataset inside the project's "dataset/" folder in Google Drive.
+
+Step 3: Mount Google Drive
+
 from google.colab import drive
+
 drive.mount('/content/drive')
-Install dependencies:
+
+Step 4: Install Dependencies
+
 !pip install -r requirements.txt
-Update the dataset filename and the text/label column names in the notebook to match your CSV.
-Run the notebook cells in order: data loading, preprocessing, training, evaluation, sentiment analysis, and interface.
-demo.launch(share=True)
-Colab will display a temporary share link while the runtime is active.
 
-Important notes
-The notebook must fit the vectorizers on the training text only, then use the fitted vectorizers to transform test text and new user input.
-Use the original, uncleaned text for VADER where possible, because punctuation and capitalization can affect its scores.
-Opinion Lexicon is a simple word-count method. It does not reliably understand context, sarcasm, or negation.
-Model predictions are estimates and should not be treated as definitive interpretations of a person's feelings.
-Pickle files should only be loaded from trusted sources.
+Step 5: Configure the Dataset
 
-Future improvements
-Tune model parameters and investigate the lower Random Forest score.
-Evaluate class-wise performance and handle class imbalance if needed.
+Update the dataset filename and text/label column names in the notebook according to your CSV file.
+
+Step 6: Execute the Notebook
+
+Run the notebook cells in order:
+
+- Data loading
+- Data preprocessing
+- Model training
+- Model evaluation
+- Sentiment analysis
+- Combined prediction
+
+ Important Notes
+
+- Fit vectorizers only on training data and use the fitted vectorizers to transform testing data and new user input.
+- Use original, uncleaned text for VADER whenever possible because punctuation and capitalization can influence its scores.
+- Opinion Lexicon is a simple word-count method and does not reliably understand context, sarcasm, or negation.
+- Model predictions are estimates and should not be treated as definitive interpretations of a person's feelings.
+- Pickle files should only be loaded from trusted sources.
+
+ Future Improvements
+
+- Tune model parameters and investigate the lower Random Forest accuracy.
+- Evaluate class-wise performance.
+- Handle class imbalance where necessary.
+- Improve text preprocessing.
+- Deploy the application as a web-based platform.
 
 Author
 Baipalli Janvi
 BCA Graduate | AI/ML Learner
-Add more robust text preprocessing and validation.
-Deploy the application as a hosted web app.
-Add tests and document dataset licensing and attribution.
-Author
-Baipalli Janvi
-BCA Graduate | AI/ML Learner
+Developed as a Machine Learning and Natural Language Processing project.
